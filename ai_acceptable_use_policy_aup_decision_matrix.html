@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Acceptable Use Policy (AUP) Decision Matrix | AI Compliance Foundations</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0a0b10',
+                        slatecard: '#131620',
+                        slateborder: '#24293d',
+                        royal: '#2563eb',
+                        electric: '#38bdf8',
+                        cyberpurple: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base dark aesthetic and subtle ambient glow */
+        body {
+            background-color: #0a0b10;
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.10) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Smooth transitions for interactive cards and panels */
+        .panel-transition {
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Active selection glow */
+        .role-btn-active {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.22) 0%, rgba(139, 92, 246, 0.18) 100%);
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 20px -6px rgba(37, 99, 235, 0.35);
+        }
+
+        .data-btn-active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(37, 99, 235, 0.22) 100%);
+            border-color: #8b5cf6 !important;
+            box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.4), 0 8px 20px -6px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Toast notification animation */
+        #toast {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0b10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #24293d;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Executive Print / Save PDF Styling */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                background-image: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            #policy-output-card, #matrix-view-container {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+            }
+            .print-text-dark {
+                color: #0f172a !important;
+            }
+            .print-text-muted {
+                color: #475569 !important;
+            }
+            .print-section-box {
+                background: #f8fafc !important;
+                border: 1px solid #e2e8f0 !important;
+                break-inside: avoid;
+            }
+            .print-footer {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                break-inside: avoid;
+            }
+            table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+            }
+            th, td {
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                background: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-royal/40 selection:text-white">
+
+    <!-- Top Navigation & Header -->
+    <header class="border-b border-slateborder bg-obsidian/80 backdrop-blur-md sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- Brand & Course Context -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal via-cyberpurple to-electric p-[1px] shrink-0 shadow-lg shadow-royal/20">
+                        <div class="w-full h-full rounded-[11px] bg-obsidian flex items-center justify-center">
+                            <!-- Shield Check SVG -->
+                            <svg class="w-6 h-6 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-royal/15 text-electric border border-electric/25">
+                                Section 4A Companion
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">AI Compliance Foundations</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
+                            AI Acceptable Use Policy (AUP) Decision Matrix
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- View Switcher -->
+                <div class="inline-flex p-1 rounded-xl bg-slatecard border border-slateborder self-start md:self-auto" role="tablist" aria-label="View Switcher">
+                    <button id="tab-builder" type="button" role="tab" aria-selected="true" onclick="switchView('builder')"
+                        class="panel-transition flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-royal text-white shadow-md shadow-royal/30 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                        Interactive Policy Builder
+                    </button>
+                    <button id="tab-matrix" type="button" role="tab" aria-selected="false" onclick="switchView('matrix')"
+                        class="panel-transition flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        Full Decision Matrix
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Print-Only Document Header -->
+    <div class="hidden print-only max-w-5xl mx-auto px-6 pt-6 pb-2 border-b-2 border-slate-800">
+        <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold">AI Compliance Foundations • Section 4A Governance Resource</p>
+        <h1 class="text-2xl font-bold text-slate-900 mt-1">Generative AI Acceptable Use Policy (AUP) Clause</h1>
+    </div>
+
+    <!-- Main Application Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- VIEW 1: INTERACTIVE POLICY BUILDER -->
+        <section id="builder-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Control Panel -->
+            <aside class="lg:col-span-5 xl:col-span-4 space-y-6 no-print">
+                
+                <!-- Step 1: Select Employee Role -->
+                <div class="bg-slatecard border border-slateborder rounded-2xl p-5 shadow-xl shadow-black/20">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-electric flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-royal/20 border border-electric/40 text-electric text-xs flex items-center justify-center font-bold">1</span>
+                            Select Employee Role
+                        </h2>
+                        <span class="text-xs text-slate-500">5 Roles</span>
+                    </div>
+                    <div id="role-selector" class="space-y-2.5" role="radiogroup" aria-label="Employee Role">
+                        <!-- Dynamically populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Select Data Sensitivity Level -->
+                <div class="bg-slatecard border border-slateborder rounded-2xl p-5 shadow-xl shadow-black/20">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-cyberpurple flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-cyberpurple/20 border border-cyberpurple/40 text-cyberpurple text-xs flex items-center justify-center font-bold">2</span>
+                            Data Sensitivity Level
+                        </h2>
+                        <span class="text-xs text-slate-500">3 Tiers</span>
+                    </div>
+                    <div id="data-selector" class="space-y-2.5" role="radiogroup" aria-label="Data Sensitivity Level">
+                        <!-- Dynamically populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Quick Tip Card -->
+                <div class="rounded-2xl p-4 bg-gradient-to-br from-royal/10 via-slatecard to-cyberpurple/10 border border-slateborder text-xs text-slate-300 leading-relaxed">
+                    <div class="flex items-start gap-2.5">
+                        <svg class="w-4 h-4 text-electric shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <p>
+                            <strong class="text-white">Pro Tip:</strong> Need to compare all 15 combinations at once? Switch to the <button type="button" onclick="switchView('matrix')" class="text-electric underline hover:text-white font-medium cursor-pointer">Full Decision Matrix</button> view and click any cell to inspect its exact clause.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Dynamic Output Card -->
+            <div class="lg:col-span-7 xl:col-span-8">
+                <article id="policy-output-card" class="bg-slatecard border border-slateborder rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
+                    
+                    <!-- Card Header -->
+                    <div class="p-6 sm:p-7 border-b border-slateborder bg-gradient-to-r from-slatecard via-[#171c2b] to-slatecard">
+                        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5 print-text-muted">
+                                    <span>Generated AUP Policy Clause</span>
+                                    <span>•</span>
+                                    <span id="clause-code" class="text-electric font-mono">AUP-ENG-PUB</span>
+                                </div>
+                                <h2 id="output-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight print-text-dark">
+                                    Software Engineer / Developer
+                                </h2>
+                                <p id="output-subtitle" class="text-sm text-slate-300 mt-1 flex items-center gap-2 print-text-muted">
+                                    <span>Data Tier:</span>
+                                    <strong id="output-data-label" class="text-white print-text-dark">Public / Non-Sensitive</strong>
+                                </p>
+                            </div>
+
+                            <!-- Prominent Risk Level Badge -->
+                            <div id="risk-badge-container" class="shrink-0">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3 mt-5 pt-5 border-t border-slateborder/80 no-print">
+                            <button type="button" onclick="copyPolicyClause()"
+                                class="panel-transition inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-royal hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-royal/25 cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                                </svg>
+                                Copy Policy Clause
+                            </button>
+                            <button type="button" onclick="window.print()"
+                                class="panel-transition inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian hover:bg-slate-800 text-slate-200 border border-slateborder hover:border-slate-500 text-sm font-semibold cursor-pointer">
+                                <svg class="w-4 h-4 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                                </svg>
+                                Print / Save PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Four Structured Policy Sections -->
+                    <div id="policy-sections-grid" class="p-6 sm:p-7 space-y-5">
+                        
+                        <!-- 1. Approved Tools -->
+                        <div class="rounded-xl bg-obsidian/70 border border-slateborder p-5 print-section-box">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-base font-bold text-white print-text-dark">1. Approved Tools &amp; Environments</h3>
+                            </div>
+                            <p id="sec-approved" class="text-sm text-slate-300 leading-relaxed pl-11 print-text-dark"></p>
+                        </div>
+
+                        <!-- 2. Prohibited Actions -->
+                        <div class="rounded-xl bg-obsidian/70 border border-slateborder p-5 print-section-box">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-base font-bold text-white print-text-dark">2. Prohibited Actions ("Do Not" Rules)</h3>
+                            </div>
+                            <ul id="sec-prohibited" class="space-y-2 text-sm text-slate-300 leading-relaxed pl-11 list-disc marker:text-rose-400 print-text-dark"></ul>
+                        </div>
+
+                        <!-- 3. Human Oversight & Verification Mandate -->
+                        <div class="rounded-xl bg-obsidian/70 border border-slateborder p-5 print-section-box">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-electric/15 border border-electric/30 flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4 text-electric" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-base font-bold text-white print-text-dark">3. Human Oversight &amp; Verification Mandate</h3>
+                            </div>
+                            <p id="sec-oversight" class="text-sm text-slate-300 leading-relaxed pl-11 print-text-dark"></p>
+                        </div>
+
+                        <!-- 4. Compliance Rationale -->
+                        <div class="rounded-xl bg-gradient-to-br from-[#161b2e] to-obsidian border border-cyberpurple/30 p-5 print-section-box">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-cyberpurple/20 border border-cyberpurple/40 flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4 text-cyberpurple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+                                    </svg>
+                                </div>
+                                <h3 class="text-base font-bold text-white print-text-dark">4. Compliance Rationale (Why This Guardrail Exists)</h3>
+                            </div>
+                            <p id="sec-rationale" class="text-sm text-slate-300 leading-relaxed pl-11 print-text-dark"></p>
+                            <div id="sec-frameworks" class="flex flex-wrap gap-2 mt-3.5 pl-11">
+                                <!-- Regulatory tags populated by JS -->
+                            </div>
+                        </div>
+
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- VIEW 2: FULL DECISION MATRIX (TABLE OVERVIEW) -->
+        <section id="matrix-view" class="hidden">
+            <div id="matrix-view-container" class="bg-slatecard border border-slateborder rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
+                <div class="p-6 border-b border-slateborder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-white print-text-dark">Full Enterprise AUP Decision Matrix</h2>
+                        <p class="text-sm text-slate-400 mt-1 print-text-muted">
+                            Click any cell below to jump directly to its complete, copy-ready policy clause in the Interactive Policy Builder.
+                        </p>
+                    </div>
+                    <!-- Legend -->
+                    <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Permitted
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Restricted
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                            <span class="w-2 h-2 rounded-full bg-rose-400"></span> Prohibited / High Risk
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Responsive Table Wrapper -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[820px]">
+                        <thead>
+                            <tr class="bg-obsidian/90 border-b border-slateborder text-xs uppercase tracking-wider text-slate-400">
+                                <th class="py-4 px-5 font-bold w-1/4">Employee Role</th>
+                                <th class="py-4 px-5 font-bold w-1/4">
+                                    <div class="text-emerald-400">Tier 1: Public / Non-Sensitive</div>
+                                    <div class="text-[11px] font-normal normal-case text-slate-500 mt-0.5">Published docs, open-source, public pricing</div>
+                                </th>
+                                <th class="py-4 px-5 font-bold w-1/4">
+                                    <div class="text-amber-400">Tier 2: Internal Operations</div>
+                                    <div class="text-[11px] font-normal normal-case text-slate-500 mt-0.5">Meeting notes, draft SOPs, internal memos</div>
+                                </th>
+                                <th class="py-4 px-5 font-bold w-1/4">
+                                    <div class="text-rose-400">Tier 3: Confidential / PII / Proprietary</div>
+                                    <div class="text-[11px] font-normal normal-case text-slate-500 mt-0.5">Customer PII, source code, HR &amp; financials</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-table-body" class="divide-y divide-slateborder text-sm">
+                            <!-- Dynamically populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer: One-Page Cheat Sheet (3 Golden Rules) -->
+    <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-2">
+        <div class="bg-slatecard border border-slateborder rounded-2xl p-6 print-footer">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-slateborder/80">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-0.5 rounded-md bg-cyberpurple/20 border border-cyberpurple/30 text-cyberpurple text-xs font-bold uppercase tracking-wider">
+                        One-Page Cheat Sheet
+                    </span>
+                    <h2 class="text-base font-bold text-white print-text-dark">The 3 Golden Rules of Generative AI Acceptable Use</h2>
+                </div>
+                <span class="text-xs text-slate-500">AI Compliance Foundations • 2026 Governance Standard</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Golden Rule 1 -->
+                <div class="rounded-xl bg-obsidian/70 border border-slateborder p-4 flex items-start gap-3.5 print-section-box">
+                    <div class="w-9 h-9 rounded-lg bg-royal/20 border border-royal/40 text-electric flex items-center justify-center font-extrabold text-sm shrink-0">
+                        01
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white print-text-dark">Approved Tools Only</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed print-text-muted">
+                            Never use personal or free consumer AI accounts for work. Use only IT-approved enterprise instances with contractual Zero Data Retention (ZDR) and model training disabled.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Golden Rule 2 -->
+                <div class="rounded-xl bg-obsidian/70 border border-slateborder p-4 flex items-start gap-3.5 print-section-box">
+                    <div class="w-9 h-9 rounded-lg bg-cyberpurple/20 border border-cyberpurple/40 text-cyberpurple flex items-center justify-center font-extrabold text-sm shrink-0">
+                        02
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white print-text-dark">Data Classification First</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed print-text-muted">
+                            Classify your prompt before you paste. Strip out customer PII, credentials, source code, and confidential financials unless operating inside an explicitly cleared environment.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Golden Rule 3 -->
+                <div class="rounded-xl bg-obsidian/70 border border-slateborder p-4 flex items-start gap-3.5 print-section-box">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center font-extrabold text-sm shrink-0">
+                        03
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white print-text-dark">Human Accountability Always</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed print-text-muted">
+                            You—not the algorithm—own 100% of the output. Verify facts for hallucinations, check for algorithmic bias, and apply required transparency disclosures before publishing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copy Confirmation Toast -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 right-6 z-50 translate-y-16 opacity-0 pointer-events-none flex items-center gap-2.5 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold shadow-2xl shadow-emerald-950/60 border border-emerald-400/40 no-print">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toast-message">Copied policy clause to clipboard!</span>
+    </div>
+
+    <script>
+        /**
+         * AI Acceptable Use Policy (AUP) Decision Matrix Data Store
+         * Contains all 5 Employee Roles, 3 Data Sensitivity Tiers, and 15 comprehensive compliance clauses.
+         */
+
+        const ROLES = [
+            {
+                id: 'eng',
+                name: 'Software Engineer / Developer',
+                shortName: 'Software Engineering',
+                desc: 'Code generation, debugging, documentation, architecture'
+            },
+            {
+                id: 'mkt',
+                name: 'Marketing & Content Creator',
+                shortName: 'Marketing & Content',
+                desc: 'Ad copy, social visuals, SEO, campaign strategy'
+            },
+            {
+                id: 'hr',
+                name: 'HR & Recruiting',
+                shortName: 'HR & Recruiting',
+                desc: 'Job descriptions, resume screening, employee relations'
+            },
+            {
+                id: 'fin',
+                name: 'Finance & Legal Analyst',
+                shortName: 'Finance & Legal',
+                desc: 'Contract review, financial modeling, audit prep'
+            },
+            {
+                id: 'ops',
+                name: 'Customer Support & Ops',
+                shortName: 'Customer Support & Ops',
+                desc: 'Ticket triage, helpdesk replies, knowledge base'
+            }
+        ];
+
+        const DATA_LEVELS = [
+            {
+                id: 'pub',
+                name: 'Public / Non-Sensitive',
+                examples: 'Published articles, open-source docs, public pricing',
+                dotColor: 'bg-emerald-400'
+            },
+            {
+                id: 'int',
+                name: 'Internal Operations',
+                examples: 'Meeting summaries, draft SOPs, internal memos',
+                dotColor: 'bg-amber-400'
+            },
+            {
+                id: 'conf',
+                name: 'Confidential / PII / Proprietary',
+                examples: 'Customer PII, source code, financials, HR records',
+                dotColor: 'bg-rose-400'
+            }
+        ];
+
+        // Status metadata for consistent semantic badges
+        const STATUS_META = {
+            permitted: {
+                label: 'Permitted with Standard Guardrails',
+                shortLabel: 'Permitted',
+                badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+                dotClass: 'bg-emerald-400'
+            },
+            restricted: {
+                label: 'Restricted (Enterprise Only)',
+                shortLabel: 'Restricted',
+                badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+                dotClass: 'bg-amber-400'
+            },
+            prohibited: {
+                label: 'Strictly Prohibited / High Risk',
+                shortLabel: 'Prohibited / High Risk',
+                badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
+                dotClass: 'bg-rose-400'
+            }
+        };
+
+        // Complete 15-cell Decision Matrix Policy Dataset
+        const POLICY_DATA = {
+            eng: {
+                pub: {
+                    code: 'AUP-ENG-PUB',
+                    status: 'permitted',
+                    summary: 'Enterprise Copilot or approved AI chat permitted for open-source docs and boilerplate code.',
+                    approved: 'Company-approved enterprise assistants (e.g., GitHub Copilot Enterprise, ChatGPT Enterprise, Claude Enterprise) or vetted developer sandboxes with telemetry disabled. Standard open-source documentation lookups are permitted.',
+                    prohibited: [
+                        'Do not paste internal repository URLs, private API schemas, or internal architecture diagrams alongside public code snippets.',
+                        'Do not copy-paste AI-generated code directly into production without checking for restrictive open-source licenses (e.g., GPL copyleft contamination).',
+                        'Do not bypass company SSO by signing up for unapproved browser extensions or IDE plugins (Shadow AI).'
+                    ],
+                    oversight: 'Engineers remain 100% accountable for code quality, security, and licensing. All AI-assisted boilerplate must pass standard peer code review, automated SAST/DAST vulnerability scans, and software composition analysis (SCA) prior to merge.',
+                    rationale: 'Even with public inputs, unvetted AI code can introduce hallucinated package names (slopsquatting attacks), insecure defaults, or intellectual property/license conflicts. Aligning with NIST AI RMF (Measure & Manage) prevents supply-chain vulnerabilities.',
+                    frameworks: ['NIST AI RMF', 'IP & Open-Source Licensing', 'Shadow AI Control']
+                },
+                int: {
+                    code: 'AUP-ENG-INT',
+                    status: 'restricted',
+                    summary: 'Enterprise ZDR tools only for internal docs, refactoring non-sensitive logic, and unit tests.',
+                    approved: 'Strictly limited to IT-approved Enterprise Zero Data Retention (ZDR) environments (e.g., GitHub Copilot Enterprise with content exclusions enabled, private VPC-hosted LLMs, or enterprise API endpoints with model training contractually opted out).',
+                    prohibited: [
+                        'Do not input internal system architecture, sprint retrospectives, or internal error logs into free or consumer-tier AI websites.',
+                        'Do not include hardcoded secrets, staging tokens, internal IP addresses, or database connection strings in prompts.',
+                        'Do not connect autonomous AI coding agents to internal Jira, Slack, or CI/CD pipelines without InfoSec approval.'
+                    ],
+                    oversight: 'Human-in-the-loop review is mandatory for all refactored logic, automated unit tests, and internal technical runbooks. Senior engineers must verify that AI-generated technical documentation accurately reflects live system configurations.',
+                    rationale: 'Internal operational context—such as network topologies and unpatched bug descriptions—creates an intelligence roadmap for threat actors if leaked into public training pools. Enforcing ZDR enterprise boundaries satisfies ISO 42001 and InfoSec data-leakage controls.',
+                    frameworks: ['ISO/IEC 42001', 'NIST AI RMF (Govern)', 'Zero Data Retention']
+                },
+                conf: {
+                    code: 'AUP-ENG-CONF',
+                    status: 'prohibited',
+                    summary: 'Prohibited on external/public AI. Proprietary core IP & customer data require isolated VPC models only.',
+                    approved: 'NO public or standard SaaS GenAI tools are approved. Processing proprietary core algorithms, customer database dumps, or security incident telemetry is strictly prohibited unless executed inside an InfoSec-certified, air-gapped or private VPC model explicitly cleared by the AI Governance Committee.',
+                    prohibited: [
+                        'NEVER paste proprietary source code ("crown jewel" IP), cryptographic keys, authentication secrets, or production customer PII into any external GenAI prompt.',
+                        'Do not upload production crash dumps, unredacted customer payloads, or penetration test findings to third-party debugging bots.',
+                        'Do not use customer data to fine-tune or evaluate internal models without explicit Legal & Privacy sign-off.'
+                    ],
+                    oversight: 'Any exception for private VPC model usage requires documented Data Protection Impact Assessment (DPIA) sign-off, automated DLP scanning, and dual human sign-off from Engineering Lead and Information Security.',
+                    rationale: 'Pasting proprietary code or customer PII into external models risks irreversible trade-secret loss and triggers mandatory breach notification under GDPR/CCPA. High-profile corporate source-code leaks demonstrate why strict technical blocks and DLP are essential.',
+                    frameworks: ['GDPR / CCPA', 'Trade Secret Protection', 'FTC Data Security']
+                }
+            },
+            mkt: {
+                pub: {
+                    code: 'AUP-MKT-PUB',
+                    status: 'permitted',
+                    summary: 'Approved enterprise GenAI permitted for brainstorming, SEO drafts, and public copy with disclosure.',
+                    approved: 'Company-approved enterprise writing and creative suites (e.g., Enterprise ChatGPT/Claude, Adobe Firefly Enterprise with commercial IP indemnification) for public-facing ideation, SEO outlines, and social copy drafts.',
+                    prohibited: [
+                        'Do not publish AI-generated statistics, competitor comparisons, or product capability claims without primary-source verification ("AI Washing").',
+                        'Do not generate imagery mimicking living artists, protected trademarks, or real human likenesses without written consent.',
+                        'Do not use consumer image/video generators that lack commercial copyright indemnification.'
+                    ],
+                    oversight: 'Marketing team members must fact-check every claim, verify brand voice, and apply mandatory EU AI Act transparency disclosures/watermarks to any synthetic audio, video, or realistic deepfake-style media before publication.',
+                    rationale: 'The EU AI Act (August 2026 transparency mandate) requires clear labeling of synthetic media, while the FTC aggressively penalizes deceptive marketing and unsubstantiated AI claims. Enterprise creative tools also shield the brand from copyright lawsuits.',
+                    frameworks: ['EU AI Act (Transparency)', 'FTC Truth-in-Advertising', 'Copyright Indemnification']
+                },
+                int: {
+                    code: 'AUP-MKT-INT',
+                    status: 'restricted',
+                    summary: 'Enterprise ZDR tools only for unreleased campaign briefs, internal decks, and positioning drafts.',
+                    approved: 'IT-approved Enterprise GenAI platforms with Zero Data Retention (ZDR) and no-training guarantees (e.g., Microsoft 365 Copilot Enterprise, ChatGPT Enterprise) for summarizing internal campaign meetings or drafting unreleased product messaging.',
+                    prohibited: [
+                        'Do not upload embargoed product launch plans, unreleased pricing tiers, or internal sales battlecards to free or personal AI accounts.',
+                        'Do not feed raw internal focus-group transcripts containing participant names or emails into AI tools without anonymization.',
+                        'Do not auto-publish AI-generated blog posts or press releases without editorial and brand-compliance sign-off.'
+                    ],
+                    oversight: 'All internal strategy drafts and embargoed campaign materials must be reviewed by a Marketing Manager to ensure no confidential roadmap details leak into public channels and that messaging remains legally defensible.',
+                    rationale: 'Unreleased product roadmaps and pricing strategies are sensitive competitive intelligence. Preventing Shadow AI ensures internal marketing assets are never absorbed into third-party vendor models or surfaced to competitors.',
+                    frameworks: ['Shadow AI Prevention', 'NIST AI RMF (Map)', 'Confidentiality Controls']
+                },
+                conf: {
+                    code: 'AUP-MKT-CONF',
+                    status: 'prohibited',
+                    summary: 'Strictly prohibited: Never upload customer CRM lists, behavioral PII, or unreleased M&A announcements.',
+                    approved: 'NONE. Using Generative AI tools to process raw customer CRM exports, subscriber PII, targeted demographic profiles, or confidential M&A / investor communications is strictly prohibited.',
+                    prohibited: [
+                        'NEVER upload customer email lists, purchase histories, or CRM exports into any GenAI tool for audience segmentation or personalized email generation.',
+                        'Do not use AI to create manipulative behavioral targeting profiles or voice/video clones of executives without explicit Legal & Consent documentation.',
+                        'Do not input unreleased financial results or acquisition announcements into AI drafting tools.'
+                    ],
+                    oversight: 'Any proposed AI personalization or customer-data analytics initiative must undergo formal Privacy Review, GDPR/CCPA consent verification, and AI Governance Committee approval before procurement or pilot testing.',
+                    rationale: 'Processing customer PII for marketing without explicit consent violates GDPR Article 6/22 and CCPA opt-out rights. Furthermore, deceptive manipulation or unauthorized biometric/voice synthesis violates EU AI Act prohibitions and FTC consumer protection rules.',
+                    frameworks: ['GDPR & CCPA', 'EU AI Act (Prohibited Practices)', 'FTC Consumer Protection']
+                }
+            },
+            hr: {
+                pub: {
+                    code: 'AUP-HR-PUB',
+                    status: 'permitted',
+                    summary: 'Approved enterprise GenAI permitted for public job descriptions, interview guides, and policy research.',
+                    approved: 'Company-approved Enterprise GenAI assistants (e.g., Enterprise Copilot, ChatGPT Enterprise) for drafting inclusive job descriptions, structuring general interview rubrics, or summarizing publicly available labor regulations.',
+                    prohibited: [
+                        'Do not rely on AI-generated legal interpretations of employment law without verifying against Legal Counsel.',
+                        'Do not copy-paste job descriptions containing coded or exclusionary language without bias review.',
+                        'Do not use unvetted free recruiting browser plugins to scrape candidate profiles from social networks.'
+                    ],
+                    oversight: 'HR personnel must review all AI-drafted job descriptions and interview questions to ensure inclusive, bias-free language and strict compliance with equal opportunity hiring standards before posting.',
+                    rationale: 'Public-facing recruitment materials shape applicant pools. Even at the job-description stage, unreviewed AI outputs can replicate historical gender or age biases found in web training data, creating upstream compliance exposure.',
+                    frameworks: ['EEOC Guidelines', 'NIST AI RMF (Fairness)', 'Bias Prevention']
+                },
+                int: {
+                    code: 'AUP-HR-INT',
+                    status: 'restricted',
+                    summary: 'Enterprise ZDR tools only for anonymized HR SOPs, onboarding templates, and training outlines.',
+                    approved: 'IT-approved Enterprise ZDR tools only (training disabled) for drafting generalized internal HR policies, anonymized onboarding checklists, and L&D training modules.',
+                    prohibited: [
+                        'Do not paste internal employee survey verbatim comments that could indirectly re-identify individual employees.',
+                        'Do not input internal compensation bands, restructuring plans, or union/labor strategy memos into non-enterprise AI tools.',
+                        'Do not use general-purpose GenAI chatbots to evaluate or score internal promotion readiness.'
+                    ],
+                    oversight: 'HR Leadership and Legal must review any AI-assisted employee handbook updates or internal HR policies before distribution. All examples used in prompts must be fully stripped of employee names, IDs, and team identifiers.',
+                    rationale: 'Internal HR operations sit adjacent to sensitive employment rights. Maintaining strict enterprise boundaries prevents internal policy leaks and ensures AI does not inadvertently cross into regulated automated decision-making.',
+                    frameworks: ['EU AI Act (High-Risk Boundary)', 'ISO/IEC 42001', 'Data Minimization']
+                },
+                conf: {
+                    code: 'AUP-HR-CONF',
+                    status: 'prohibited',
+                    summary: 'Strictly prohibited in GenAI: Resume screening, performance reviews, and employee PII are High-Risk.',
+                    approved: 'NO general-purpose GenAI tools are permitted. Employee PII, candidate resumes, performance evaluations, medical/ADA accommodations, and termination decisions must NEVER be entered into GenAI chatbots. Only dedicated HRIS AI modules that have passed formal Bias Audits and AI Governance Committee approval may be used.',
+                    prohibited: [
+                        'NEVER upload candidate resumes, interview transcripts, or employee performance reviews into ChatGPT, Copilot, or Claude to rank, score, or draft termination notices.',
+                        'Do not use AI emotion-recognition or facial-analysis tools during candidate video interviews (strictly banned in the EU).',
+                        'Do not process employee health, leave, background check, or salary PII in any unapproved AI workflow.'
+                    ],
+                    oversight: 'Employment decisions are legally classified as High-Risk / Consequential Decisions. Meaningful human-in-the-loop authority, anti-automation-bias training, candidate advance notice, opt-out/appeal rights, and periodic Four-Fifths Rule disparate-impact audits are strictly mandatory.',
+                    rationale: 'Under the EU AI Act (Annex III High-Risk), Colorado AI Act (SB 26-189), and U.S. EEOC enforcement, automated hiring and HR tools carry severe discrimination liability. Emotion recognition in the workplace is explicitly banned under the EU AI Act.',
+                    frameworks: ['EU AI Act (High-Risk & Banned)', 'Colorado AI Act', 'EEOC Four-Fifths Rule', 'GDPR']
+                }
+            },
+            fin: {
+                pub: {
+                    code: 'AUP-FIN-PUB',
+                    status: 'permitted',
+                    summary: 'Approved enterprise GenAI permitted for public regulatory summaries, SEC filings, and Excel formulas.',
+                    approved: 'Company-approved Enterprise GenAI platforms (e.g., Enterprise ChatGPT/Claude, Microsoft 365 Copilot Enterprise) for summarizing publicly available SEC filings, comparing public regulatory texts, or generating generic spreadsheet formulas.',
+                    prohibited: [
+                        'Do not cite AI-generated case law, statutes, or regulatory deadlines in legal memos or client advice without verifying primary authoritative sources.',
+                        'Do not embed confidential client names or internal deal parameters when asking for public regulatory research.',
+                        'Do not use consumer AI tools for any work-related legal or financial research.'
+                    ],
+                    oversight: 'Analysts and attorneys must independently verify every legal citation, tax rule, and numerical calculation against authoritative databases. AI hallucinations in legal briefs or financial research remain the sole professional responsibility of the author.',
+                    rationale: 'Generative AI models frequently fabricate plausible-sounding legal citations and miscalculate complex financial formulas. Strict human verification prevents regulatory misstatements, professional sanctions, and reputational damage.',
+                    frameworks: ['NIST AI RMF (Measure)', 'Professional Duty of Care', 'Hallucination Mitigation']
+                },
+                int: {
+                    code: 'AUP-FIN-INT',
+                    status: 'restricted',
+                    summary: 'Enterprise ZDR tools only for standard contract templates, internal audit checklists, and non-material memos.',
+                    approved: 'Strictly limited to Enterprise Zero Data Retention (ZDR) environments or Legal-vetted specialized AI tools (e.g., enterprise legal AI with SOC 2 Type II and contractual confidentiality) for redlining standard NDAs or drafting internal audit checklists.',
+                    prohibited: [
+                        'Do not upload privileged attorney-client communications or active litigation strategy into general-purpose AI tools.',
+                        'Do not input internal audit findings, unaddressed compliance gaps, or control deficiencies into non-ZDR platforms.',
+                        'Do not approve vendor contracts or redlines solely on AI risk-scoring without qualified legal review.'
+                    ],
+                    oversight: 'Qualified Legal Counsel or Senior Finance Managers must review all AI-assisted contract redlines and internal audit drafts. Maintain an audit trail documenting which templates or checklists were AI-assisted.',
+                    rationale: 'Exposing legal work product to third-party AI platforms without strict contractual confidentiality can waive attorney-client privilege. ZDR controls and audit trails preserve privilege and satisfy SOX / internal audit governance.',
+                    frameworks: ['Attorney-Client Privilege', 'ISO/IEC 42001', 'Audit Trail Controls']
+                },
+                conf: {
+                    code: 'AUP-FIN-CONF',
+                    status: 'prohibited',
+                    summary: 'Strictly prohibited: Material non-public financials, credit scoring, tax IDs, and privileged litigation data.',
+                    approved: 'NONE for general-purpose GenAI. Entering Material Non-Public Information (MNPI), unreleased earnings, customer SSNs/bank accounts, credit-underwriting records, or active litigation files into GenAI tools is strictly prohibited.',
+                    prohibited: [
+                        'NEVER upload unreleased quarterly financials, M&A term sheets, cap tables, or customer financial/tax PII into any GenAI prompt.',
+                        'Do not use unvetted AI models to make or recommend creditworthiness, loan approval, or insurance pricing decisions.',
+                        'Do not feed confidential regulatory examination letters or whistleblower reports into third-party AI systems.'
+                    ],
+                    oversight: 'Any AI system touching credit underwriting, fraud scoring, or financial reporting is classified as High-Risk / Model Risk Management (SR 11-7) scope and requires formal validation, explainability (XAI), bias testing, and Executive Risk Committee approval.',
+                    rationale: 'Leaking MNPI triggers insider-trading and SEC disclosure violations. Automated credit or financial eligibility decisions fall directly under EU AI Act High-Risk mandates, Colorado AI Act consequential decision rules, and banking Model Risk Management standards.',
+                    frameworks: ['EU AI Act (High-Risk)', 'Colorado AI Act', 'SEC / SOX & SR 11-7', 'GLBA / GDPR']
+                }
+            },
+            ops: {
+                pub: {
+                    code: 'AUP-OPS-PUB',
+                    status: 'permitted',
+                    summary: 'Approved enterprise GenAI permitted for public FAQ drafts, tone polishing, and help-center translations.',
+                    approved: 'Company-approved Enterprise GenAI tools (e.g., Enterprise Copilot, approved Helpdesk AI assistant) for rewriting public knowledge-base articles, translating public troubleshooting guides, or improving message clarity.',
+                    prohibited: [
+                        'Do not publish AI-drafted refund, warranty, or service-level policy statements without verifying against official company terms.',
+                        'Do not deploy customer-facing AI chat widgets that impersonate human agents or hide their automated nature.',
+                        'Do not use free translation websites for customer-facing policy commitments.'
+                    ],
+                    oversight: 'Support agents must review all AI-suggested replies for policy accuracy before sending. Under EU AI Act Article 50, any customer-facing chatbot or automated assistant must display a clear, upfront notice stating the user is interacting with AI.',
+                    rationale: 'As demonstrated by the Air Canada chatbot tribunal ruling, organizations are legally bound by false policies hallucinated by support AI. Mandatory human verification and EU AI Act chatbot disclosures eliminate consumer deception and contractual liability.',
+                    frameworks: ['EU AI Act (Art. 50 Transparency)', 'Accountability Principle', 'Consumer Protection']
+                },
+                int: {
+                    code: 'AUP-OPS-INT',
+                    status: 'restricted',
+                    summary: 'Enterprise ZDR tools only for anonymized ticket trend summaries, shift handoffs, and internal SOPs.',
+                    approved: 'IT-approved Enterprise ZDR tools or vetted CRM/Helpdesk AI features (with model-training opt-out verified by Procurement) for summarizing anonymized ticket volumes, drafting internal escalation playbooks, and shift handoff notes.',
+                    prohibited: [
+                        'Do not paste raw customer support tickets containing names, emails, phone numbers, or account numbers into standalone AI chat windows.',
+                        'Do not use AI to auto-close escalated customer complaints or billing disputes without human verification.',
+                        'Do not connect unauthorized third-party browser extensions to Zendesk, Salesforce, or internal ticketing portals.'
+                    ],
+                    oversight: 'Agents must redact all customer identifiers before summarizing operational trends. Support Team Leads must spot-check AI-generated SOPs and escalation summaries weekly for accuracy and drift.',
+                    rationale: 'Support logs frequently contain incidental customer PII and internal troubleshooting credentials. Enforcing PII redaction and ZDR enterprise boundaries prevents accidental data leakage while enabling operational efficiency.',
+                    frameworks: ['Shadow AI Control', 'Data Minimization', 'NIST AI RMF (Manage)']
+                },
+                conf: {
+                    code: 'AUP-OPS-CONF',
+                    status: 'prohibited',
+                    summary: 'Strictly prohibited: Never input customer PII, payment/PCI data, auth credentials, or medical/account records.',
+                    approved: 'NONE. Entering unredacted customer PII, payment card details (PCI-DSS), account passwords, identity verification documents, or protected health information (PHI) into any Generative AI prompt is strictly prohibited.',
+                    prohibited: [
+                        'NEVER paste customer credit card numbers, SSNs, government IDs, billing addresses, or private call recordings into GenAI tools.',
+                        'Do not allow automated AI agents to execute refunds, account lockouts, or identity-verification overrides without human authorization.',
+                        'Do not upload customer complaint files involving legal threats, fraud claims, or data-subject deletion requests (DSARs) to external AI.'
+                    ],
+                    oversight: 'All sensitive customer escalations, account recovery, and privacy deletion requests must be handled exclusively by trained human specialists inside secured, audited CRM workflows—never delegated to generative AI.',
+                    rationale: 'Exposing customer payment or identity data to AI models violates PCI-DSS, GDPR/CCPA, and breach-notification laws. Retaining strict human authority over high-stakes account actions prevents catastrophic financial and privacy harm.',
+                    frameworks: ['PCI-DSS', 'GDPR / CCPA', 'NIST AI RMF (Govern)', 'Human Oversight']
+                }
+            }
+        };
+
+        // Application State
+        let currentRole = 'eng';
+        let currentData = 'pub';
+        let currentView = 'builder';
+        let toastTimeout = null;
+
+        /**
+         * Initializes the UI controls, renders the default policy clause,
+         * and populates the full decision matrix table.
+         */
+        function initApp() {
+            try {
+                renderRoleControls();
+                renderDataControls();
+                renderPolicyOutput();
+                renderFullMatrix();
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+        }
+
+        /**
+         * Renders the interactive Role selection cards.
+         */
+        function renderRoleControls() {
+            const container = document.getElementById('role-selector');
+            container.innerHTML = ROLES.map(role => {
+                const isActive = role.id === currentRole;
+                return `
+                    <button type="button"
+                        onclick="selectRole('${role.id}')"
+                        aria-checked="${isActive}"
+                        role="radio"
+                        class="panel-transition w-full text-left p-3.5 rounded-xl border cursor-pointer flex items-center justify-between gap-3 ${
+                            isActive
+                                ? 'role-btn-active text-white'
+                                : 'bg-obsidian/60 border-slateborder text-slate-300 hover:border-slate-500 hover:bg-obsidian'
+                        }">
+                        <div>
+                            <div class="text-sm font-semibold ${isActive ? 'text-white' : 'text-slate-200'}">${role.name}</div>
+                            <div class="text-xs text-slate-400 mt-0.5">${role.desc}</div>
+                        </div>
+                        <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                            isActive ? 'border-electric bg-electric/20' : 'border-slate-600'
+                        }">
+                            ${isActive ? '<span class="w-2 h-2 rounded-full bg-electric"></span>' : ''}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Renders the interactive Data Sensitivity selection cards.
+         */
+        function renderDataControls() {
+            const container = document.getElementById('data-selector');
+            container.innerHTML = DATA_LEVELS.map(level => {
+                const isActive = level.id === currentData;
+                return `
+                    <button type="button"
+                        onclick="selectData('${level.id}')"
+                        aria-checked="${isActive}"
+                        role="radio"
+                        class="panel-transition w-full text-left p-3.5 rounded-xl border cursor-pointer flex items-start justify-between gap-3 ${
+                            isActive
+                                ? 'data-btn-active text-white'
+                                : 'bg-obsidian/60 border-slateborder text-slate-300 hover:border-slate-500 hover:bg-obsidian'
+                        }">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full ${level.dotColor} mt-1.5 shrink-0"></span>
+                            <div>
+                                <div class="text-sm font-semibold ${isActive ? 'text-white' : 'text-slate-200'}">${level.name}</div>
+                                <div class="text-xs text-slate-400 mt-0.5">${level.examples}</div>
+                            </div>
+                        </div>
+                        <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+                            isActive ? 'border-cyberpurple bg-cyberpurple/20' : 'border-slate-600'
+                        }">
+                            ${isActive ? '<span class="w-2 h-2 rounded-full bg-cyberpurple"></span>' : ''}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Updates the Generated AUP Policy Clause card based on currentRole and currentData.
+         */
+        function renderPolicyOutput() {
+            const roleObj = ROLES.find(r => r.id === currentRole);
+            const dataObj = DATA_LEVELS.find(d => d.id === currentData);
+            const policy = POLICY_DATA[currentRole][currentData];
+            const statusInfo = STATUS_META[policy.status];
+
+            // Header metadata
+            document.getElementById('clause-code').textContent = policy.code;
+            document.getElementById('output-title').textContent = roleObj.name;
+            document.getElementById('output-data-label').textContent = dataObj.name;
+
+            // Risk Level Badge
+            document.getElementById('risk-badge-container').innerHTML = `
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold ${statusInfo.badgeClass}">
+                    <span class="w-2.5 h-2.5 rounded-full ${statusInfo.dotClass}"></span>
+                    ${statusInfo.label}
+                </span>
+            `;
+
+            // 1. Approved Tools
+            document.getElementById('sec-approved').textContent = policy.approved;
+
+            // 2. Prohibited Actions
+            document.getElementById('sec-prohibited').innerHTML = policy.prohibited
+                .map(item => `<li>${item}</li>`)
+                .join('');
+
+            // 3. Human Oversight
+            document.getElementById('sec-oversight').textContent = policy.oversight;
+
+            // 4. Compliance Rationale & Framework Tags
+            document.getElementById('sec-rationale').textContent = policy.rationale;
+            document.getElementById('sec-frameworks').innerHTML = policy.frameworks
+                .map(fw => `
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-cyberpurple/15 text-purple-300 border border-cyberpurple/30 print-text-dark">
+                        ${fw}
+                    </span>
+                `)
+                .join('');
+        }
+
+        /**
+         * Renders the Full Decision Matrix HTML table with clickable cells.
+         */
+        function renderFullMatrix() {
+            const tbody = document.getElementById('matrix-table-body');
+            tbody.innerHTML = ROLES.map(role => {
+                const cells = DATA_LEVELS.map(level => {
+                    const policy = POLICY_DATA[role.id][level.id];
+                    const statusInfo = STATUS_META[policy.status];
+                    return `
+                        <td class="p-4 align-top">
+                            <button type="button"
+                                onclick="jumpToPolicy('${role.id}', '${level.id}')"
+                                title="Click to open full AUP clause for ${role.shortName} - ${level.name}"
+                                class="panel-transition w-full h-full text-left p-3.5 rounded-xl bg-obsidian/60 hover:bg-[#1a2033] border border-slateborder hover:border-electric/60 group cursor-pointer flex flex-col justify-between gap-2.5">
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${statusInfo.badgeClass}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${statusInfo.dotClass}"></span>
+                                        ${statusInfo.shortLabel}
+                                    </span>
+                                    <p class="text-xs text-slate-300 mt-2.5 leading-relaxed group-hover:text-white">
+                                        ${policy.summary}
+                                    </p>
+                                </div>
+                                <div class="text-[11px] font-semibold text-electric opacity-80 group-hover:opacity-100 flex items-center gap-1 pt-1">
+                                    <span>View full clause</span>
+                                    <svg class="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </div>
+                            </button>
+                        </td>
+                    `;
+                }).join('');
+
+                return `
+                    <tr class="hover:bg-white/[0.015] transition-colors">
+                        <td class="py-5 px-5 align-top">
+                            <div class="font-bold text-white text-sm print-text-dark">${role.name}</div>
+                            <div class="text-xs text-slate-400 mt-1 print-text-muted">${role.desc}</div>
+                        </td>
+                        ${cells}
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Handles Employee Role selection.
+         */
+        function selectRole(roleId) {
+            currentRole = roleId;
+            renderRoleControls();
+            renderPolicyOutput();
+        }
+
+        /**
+         * Handles Data Sensitivity Level selection.
+         */
+        function selectData(dataId) {
+            currentData = dataId;
+            renderDataControls();
+            renderPolicyOutput();
+        }
+
+        /**
+         * Switches between 'builder' and 'matrix' views.
+         */
+        function switchView(viewName) {
+            currentView = viewName;
+            const builderView = document.getElementById('builder-view');
+            const matrixView = document.getElementById('matrix-view');
+            const tabBuilder = document.getElementById('tab-builder');
+            const tabMatrix = document.getElementById('tab-matrix');
+
+            if (viewName === 'builder') {
+                builderView.classList.remove('hidden');
+                matrixView.classList.add('hidden');
+
+                tabBuilder.className = 'panel-transition flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-royal text-white shadow-md shadow-royal/30 cursor-pointer';
+                tabBuilder.setAttribute('aria-selected', 'true');
+
+                tabMatrix.className = 'panel-transition flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white cursor-pointer';
+                tabMatrix.setAttribute('aria-selected', 'false');
+            } else {
+                builderView.classList.add('hidden');
+                matrixView.classList.remove('hidden');
+
+                tabMatrix.className = 'panel-transition flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-royal text-white shadow-md shadow-royal/30 cursor-pointer';
+                tabMatrix.setAttribute('aria-selected', 'true');
+
+                tabBuilder.className = 'panel-transition flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white cursor-pointer';
+                tabBuilder.setAttribute('aria-selected', 'false');
+            }
+        }
+
+        /**
+         * Jumps from a clicked Matrix cell directly to the Policy Builder with that exact selection.
+         */
+        function jumpToPolicy(roleId, dataId) {
+            currentRole = roleId;
+            currentData = dataId;
+            renderRoleControls();
+            renderDataControls();
+            renderPolicyOutput();
+            switchView('builder');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Formats and copies the active AUP Policy Clause to the clipboard
+         * using document.execCommand('copy') for broad iframe compatibility.
+         */
+        function copyPolicyClause() {
+            try {
+                const roleObj = ROLES.find(r => r.id === currentRole);
+                const dataObj = DATA_LEVELS.find(d => d.id === currentData);
+                const policy = POLICY_DATA[currentRole][currentData];
+                const statusInfo = STATUS_META[policy.status];
+
+                const formattedText = [
+                    `AI ACCEPTABLE USE POLICY (AUP) CLAUSE [${policy.code}]`,
+                    `====================================================`,
+                    `Employee Role: ${roleObj.name}`,
+                    `Data Sensitivity: ${dataObj.name}`,
+                    `Risk Status: ${statusInfo.label}`,
+                    ``,
+                    `1. APPROVED TOOLS & ENVIRONMENTS`,
+                    `${policy.approved}`,
+                    ``,
+                    `2. PROHIBITED ACTIONS ("DO NOT" RULES)`,
+                    ...policy.prohibited.map(p => `- ${p}`),
+                    ``,
+                    `3. HUMAN OVERSIGHT & VERIFICATION MANDATE`,
+                    `${policy.oversight}`,
+                    ``,
+                    `4. COMPLIANCE RATIONALE`,
+                    `${policy.rationale}`,
+                    `Applicable Frameworks: ${policy.frameworks.join(', ')}`,
+                    ``,
+                    `-- Generated via AI Compliance Foundations (Section 4A) --`
+                ].join('\n');
+
+                // Use reliable textarea + execCommand('copy') for iFrame environments
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = formattedText;
+                tempTextarea.setAttribute('readonly', '');
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.left = '-9999px';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                tempTextarea.setSelectionRange(0, 99999);
+                const successful = document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+
+                if (successful) {
+                    showToast(`Copied ${policy.code} clause to clipboard!`);
+                } else {
+                    showToast('Unable to copy automatically. Please use Print / Save PDF.');
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                showToast('Copy failed. Please try Print / Save PDF.');
+            }
+        }
+
+        /**
+         * Displays a non-blocking toast notification.
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-y-16', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-16', 'opacity-0');
+            }, 2800);
+        }
+
+        // Initialize application on DOM load
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
